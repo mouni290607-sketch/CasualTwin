@@ -1,0 +1,8 @@
+{
+  "name": "CausalTwin",
+  "description": "CausalTwin — AI That Discovers Why a System Is Failing. Futuristic industrial telemetry and failure-risk monitoring dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
