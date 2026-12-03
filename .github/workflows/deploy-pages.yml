@@ -30,8 +30,8 @@ jobs:
         env:
           GITHUB_PAGES: 'true'
           VITE_GITHUB_PAGES: 'true'
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_URL: 'https://eyswjvgilautxgyhffqp.supabase.co'
+          VITE_SUPABASE_ANON_KEY: 'sb_publishable_c5GMM2jnCFQv5PYOW6XKig_i249ZhsF'
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
