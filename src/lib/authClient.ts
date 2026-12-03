@@ -4,6 +4,10 @@ import { isSupabaseConfigured, supabaseClient } from './supabase';
 // Session token held in JS memory only (never stored in localStorage/sessionStorage)
 let memoryBearerToken: string | null = null;
 
+const isGitHubPages = import.meta.env.VITE_GITHUB_PAGES === 'true';
+const pagesAuthSetupMessage =
+  'Email and password sign-in is not configured for this GitHub Pages deployment. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY as repository Actions variables, then rerun the Pages deployment.';
+
 function authHeaders(): HeadersInit {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
@@ -35,6 +39,8 @@ export async function restoreAuthSession(): Promise<AuthUser | null> {
       provider: u.app_metadata?.provider === 'google' ? 'google' : 'supabase',
     };
   }
+
+  if (isGitHubPages) return null;
 
   try {
     const res = await fetch('/api/auth/me', {
@@ -71,6 +77,8 @@ export async function signInWithEmailPassword(
       },
     };
   }
+
+  if (isGitHubPages) return { error: pagesAuthSetupMessage };
 
   try {
     const res = await fetch('/api/auth/login', {
@@ -127,6 +135,8 @@ export async function registerWithEmailPassword(
     };
   }
 
+  if (isGitHubPages) return { error: pagesAuthSetupMessage };
+
   try {
     const res = await fetch('/api/auth/register', {
       method: 'POST',
@@ -151,7 +161,9 @@ export async function triggerGoogleOAuth(): Promise<{ ok: boolean; needsSetup?: 
       ok: false,
       needsSetup: true,
       error:
-        'Google OAuth via Supabase is not configured in environment variables yet. Configure VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, and Google OAuth credentials in your Supabase project, or sign in with Email & Password below.',
+        isGitHubPages
+          ? pagesAuthSetupMessage
+          : 'Google OAuth via Supabase is not configured in environment variables yet. Configure VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, and Google OAuth credentials in your Supabase project, or sign in with Email & Password below.',
     };
   }
 

@@ -29,6 +29,9 @@ jobs:
         run: bun run build
         env:
           GITHUB_PAGES: 'true'
+          VITE_GITHUB_PAGES: 'true'
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:

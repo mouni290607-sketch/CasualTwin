@@ -256,7 +256,9 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
             <p className="mt-1 text-xs text-slate-400">
               {isSupabaseConfigured
                 ? 'Authenticated via Supabase Auth (Email & Google OAuth).'
-                : 'Authenticated via encrypted server-side session storage.'}
+                : import.meta.env.VITE_GITHUB_PAGES === 'true'
+                  ? 'Configure Supabase Auth to enable sign-in on GitHub Pages.'
+                  : 'Authenticated via encrypted server-side session storage.'}
             </p>
           </div>
 
@@ -451,8 +453,9 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
                     <ol className="list-decimal pl-4 space-y-1 text-slate-400">
                       <li>
                         Add <code className="text-cyan-200">VITE_SUPABASE_URL</code> and{' '}
-                        <code className="text-cyan-200">VITE_SUPABASE_ANON_KEY</code> in{' '}
-                        <code className="text-slate-200">.env</code>.
+                        <code className="text-cyan-200">VITE_SUPABASE_ANON_KEY</code> as repository
+                        Actions variables (or in <code className="text-slate-200">.env</code> for
+                        local development).
                       </li>
                       <li>
                         In Google Cloud Console, create an OAuth 2.0 Web Client and add callback URL:{' '}
@@ -466,8 +469,9 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
                       </li>
                     </ol>
                     <div className="text-slate-300">
-                      Without external OAuth keys, use the working{' '}
-                      <strong className="text-white">Create Account / Sign In</strong> form above.
+                      Enable Email in Supabase Auth → Providers for email/password sign-in. The
+                      built-in auth server is available only when running the Express app, not on
+                      GitHub Pages.
                     </div>
                   </div>
                 )}
