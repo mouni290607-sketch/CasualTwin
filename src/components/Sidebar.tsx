@@ -139,24 +139,6 @@ export function Sidebar({
           })}
         </nav>
 
-        {/* Footer Info */}
-        <div className="p-4 border-t border-slate-800/80 shrink-0">
-          {!collapsed ? (
-            <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 p-3">
-              <div className="text-xs font-medium text-slate-200">CausalTwin · Demo Mode</div>
-              <p className="mt-1 text-xs text-slate-400 leading-relaxed">
-                All 8 causal digital twin modules active for Industrial Pump A-101.
-              </p>
-            </div>
-          ) : (
-            <div
-              className="flex items-center justify-center text-[11px] font-mono text-slate-500"
-              title="CausalTwin · Demo Mode"
-            >
-              CT
-            </div>
-          )}
-        </div>
       </aside>
     </>
   );
